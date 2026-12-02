@@ -76,7 +76,7 @@ require_once '../../includes/header.php';
   <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4 pb-2 border-bottom">
     <div>
       <h3 class="h4 mb-1">Manajemen Pengguna</h3>
-      <p class="text-muted small mb-0">Kelola akun dan hak akses pengguna PPDB</p>
+      <p class="text-muted small mb-0">Kelola akun dan hak akses (role) pengguna PPDB</p>
     </div>
     <div class="d-flex gap-2">
       <a href="logs.php" class="btn btn-outline-secondary btn-sm"><i class="bi bi-clock-history"></i> Log Aktivitas</a>
@@ -86,12 +86,12 @@ require_once '../../includes/header.php';
 
   <?= flash() ?>
 
-  <div class="row g-4 mb-4">
-    <div class="col-5 col-lg-2"><div class="stat-card">
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="stat-card">
       <span class="stat-label">Total Pengguna</span>
       <div class="stat-value text-primary"><?= (int)$totalSemua ?></div></div></div>
     <?php foreach (ROLE_LABEL as $k => $lbl): ?>
-      <div class="col-5 col-lg-2"><div class="stat-card">
+      <div class="col-6 col-lg-3"><div class="stat-card">
         <span class="stat-label"><?= e($lbl) ?></span>
         <div class="stat-value"><?= (int)($perRole[$k] ?? 0) ?></div></div></div>
     <?php endforeach; ?>
@@ -152,9 +152,9 @@ require_once '../../includes/header.php';
             <td><?= role_badge($u['role']) ?></td>
             <td>
               <?php if ($u['is_active']): ?>
-                <span>Aktif</span>
+                <span class="badge-status badge-status-diterima">Aktif</span>
               <?php else: ?>
-                <span">Nonaktif</span>
+                <span class="badge-status badge-status-nonaktif">Nonaktif</span>
               <?php endif; ?>
             </td>
             <td class="small text-muted"><?= e(date('d-m-Y', strtotime($u['created_at']))) ?></td>

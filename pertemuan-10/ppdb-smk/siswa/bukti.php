@@ -79,18 +79,15 @@ require_once '../includes/header.php';
     <div class="no-print d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
       <h3 class="h4 mb-0">Bukti Pendaftaran</h3>
       <div class="d-flex gap-2">
-        <button type="button" class="btn btn-accent" onclick="cetakBukti()">
+        <a href="bukti_pdf.php?download=1" class="btn btn-accent">
           <i class="bi bi-download"></i> Unduh PDF
-        </button>
-        <button type="button" class="btn btn-outline-secondary" onclick="cetakBukti()">
-          <i class="bi bi-printer"></i> Cetak
-        </button>
+        </a>
+        <a href="bukti_pdf.php" target="_blank" rel="noopener" class="btn btn-outline-primary">
+          <i class="bi bi-file-earmark-pdf"></i> Lihat PDF
+        </a>
       </div>
     </div>
     <?= flash() ?>
-    <p class="no-print text-muted small">
-      Klik <strong>Unduh PDF</strong>, lalu pada jendela cetak pilih tujuan <strong>Simpan sebagai PDF</strong> (Save as PDF).
-    </p>
 
     <article class="bukti">
       <header class="bukti-head">
@@ -135,7 +132,7 @@ require_once '../includes/header.php';
           <tr><td>Pilihan jurusan</td><td><strong><?= e($p['kode_jurusan'] . ' - ' . $p['nama_jurusan']) ?></strong></td></tr>
           <tr><td>Tanggal pendaftaran</td><td><?= e(date('d-m-Y H:i', strtotime($p['tanggal_daftar']))) ?> WIB</td></tr>
           <tr><td>Status saat dicetak</td>
-              <td><span class="badge-status badge-status-<?= e(strtolower($p['status'])) ?>"><?= e($p['status']) ?></span></td></tr>
+              <td><span class="<?= e(strtolower($p['status'])) ?>"><?= e($p['status']) ?></span></td></tr>
           <tr><td>Berkas terunggah</td>
               <td>
                 <?php

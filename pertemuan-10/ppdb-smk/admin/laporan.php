@@ -33,7 +33,7 @@ if (isset($_GET['export'])) {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="laporan_ppdb_' . date('Ymd') . '.csv"');
     $out = fopen('php://output', 'w');
-    fwrite($out, "\xEF\xBB\xBF"); // BOM agar Excel membaca UTF-8
+    fwrite($out, "\xEF\xBB\xBF"); 
     fputcsv($out, ['No. Pendaftaran','NISN','Nama','JK','Asal Sekolah','Jurusan','Status','Tanggal Daftar']);
     foreach ($data as $r) {
         fputcsv($out, [
@@ -70,6 +70,7 @@ $perJur = $perJur->fetchAll();
 $semuaJurusan = $pdo->query('SELECT id_jurusan, kode_jurusan FROM jurusan ORDER BY kode_jurusan')->fetchAll();
 
 $exportUrl = '?' . http_build_query(['status' => $status, 'jurusan' => $jur ?: '', 'q' => $q, 'export' => 1]);
+$pdfUrl = 'laporan_pdf.php?' . http_build_query(['status' => $status, 'jurusan' => $jur ?: '', 'q' => $q]);
 
 $judul = 'Laporan & Statistik PPDB';
 $css_prefix = '../';
@@ -82,9 +83,15 @@ require_once '../includes/header.php';
       <h3 class="h4 mb-1">Laporan PPDB Tahun Ajaran <?= e(TAHUN_AJARAN) ?></h3>
       <p class="text-muted small mb-0">Statistik demografi calon peserta didik dan status penerimaan</p>
     </div>
-    <div>
-      <a href="<?= e($exportUrl) ?>" class="btn btn-sm btn-primary">
-        <i class="bi bi-file-earmark-spreadsheet"></i> Unduh File CSV (Excel)
+    <div class="d-flex flex-wrap gap-2">
+      <a href="<?= e($pdfUrl) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary">
+        <i class="bi bi-file-earmark-pdf"></i> Ekspor PDF
+      </a>
+      <a href="<?= e($pdfUrl . '&download=1') ?>" class="btn btn-sm btn-primary">
+        <i class="bi bi-download"></i> Unduh PDF
+      </a>
+      <a href="<?= e($exportUrl) ?>" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-file-earmark-spreadsheet"></i> Unduh CSV (Excel)
       </a>
     </div>
   </div>

@@ -14,7 +14,7 @@ const AKSES = [
     'jurusan'         => ['admin'],
     'verifikasi'      => ['admin', 'verifikator'],
     'laporan'         => ['admin', 'panitia'],
-    'berkas'          => ['admin', 'verifikator'],
+    'berkas'          => ['admin', 'verifikator'],   
 ];
 
 function can(string $modul): bool {
